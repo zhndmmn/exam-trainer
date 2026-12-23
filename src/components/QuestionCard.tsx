@@ -13,6 +13,10 @@ interface Props {
   delaySec: number;
   /** Метка попытки над вопросом, например «2-я попытка» (только в режиме заучивания) */
   attemptLabel?: string;
+  /** Дополнительная строка под «Верно» (например, «Блок пройден без ошибок!») */
+  correctMessage?: string;
+  /** Дополнительная строка под «Неверно» (например, «Ошибка! Попытка начинается заново») */
+  wrongMessage?: string;
   onAnswered: (correct: boolean) => void;
   /** Перейти к следующему вопросу, не дожидаясь автоматического перехода */
   onNext: () => void;
@@ -24,6 +28,8 @@ export default function QuestionCard({
   showCorrect,
   delaySec,
   attemptLabel,
+  correctMessage,
+  wrongMessage,
   onAnswered,
   onNext,
 }: Props) {
@@ -146,6 +152,9 @@ export default function QuestionCard({
           >
             <div className="feedback__body">
               <span className="feedback__title">{result ? 'Верно' : 'Неверно'}</span>
+              {(result ? correctMessage : wrongMessage) && (
+                <span className="feedback__message">{result ? correctMessage : wrongMessage}</span>
+              )}
               <span className="feedback__note">Автоматический переход через {delaySec} с</span>
             </div>
             {!isMobile && nextButton}

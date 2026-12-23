@@ -1276,6 +1276,237 @@ button {
   min-width: 240px;
 }
 
+/* ---------- Perfect 30 ---------- */
+
+/* Обёртка не влияет на раскладку страницы — элементы остаются прямыми детьми .page */
+.perfect-session {
+  display: contents;
+}
+
+.perfect-session .question-card {
+  animation: question-in 0.22s ease;
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.alert--success {
+  background: var(--green-soft);
+  color: var(--green-text);
+  border-left: 4px solid var(--green);
+  font-weight: 600;
+  animation: fade-in 0.2s ease;
+}
+
+.alert--info {
+  background: var(--card);
+  color: var(--text);
+  border-left: 4px solid var(--muted);
+  box-shadow: var(--shadow);
+  animation: fade-in 0.2s ease;
+}
+
+.perfect-state {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: calc(13px * var(--scale, 1));
+  font-weight: 600;
+}
+
+.perfect-state--ok {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.perfect-state--broken {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+
+.feedback__message {
+  font-size: calc(15px * var(--scale, 1));
+  font-weight: 600;
+}
+
+.skip-card {
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.skip-card__text {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: calc(14px * var(--scale, 1));
+  color: var(--muted);
+}
+
+.skip-card__button {
+  flex: none;
+}
+
+.skip-card__button:disabled {
+  cursor: not-allowed;
+}
+
+.btn--text {
+  background: none;
+  border-color: transparent;
+  color: var(--red-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn--text:hover {
+  background: var(--red-soft);
+}
+
+@media (hover: none) {
+  .btn--text:hover {
+    background: none;
+  }
+}
+
+.perfect-launch {
+  margin-top: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  background: var(--row);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+}
+
+.perfect-launch__text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.perfect-launch__title {
+  margin: 0 0 2px;
+  font-size: calc(17px * var(--scale, 1));
+  color: var(--red-text);
+}
+
+.perfect-launch__desc {
+  margin: 0;
+  font-size: calc(15px * var(--scale, 1));
+  font-weight: 600;
+}
+
+.perfect-launch__status {
+  margin: 4px 0 0;
+  font-size: calc(13px * var(--scale, 1));
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.perfect-launch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-card__badge--neutral {
+  background: var(--row);
+  color: var(--muted);
+}
+
+.perfect-result__note {
+  margin: -8px 0 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: calc(15px * var(--scale, 1));
+}
+
+.perfect-result__total {
+  margin: 10px 0 0;
+  font-size: calc(13px * var(--scale, 1));
+  color: var(--muted);
+}
+
+.block-status {
+  flex: none;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.block-status--passed {
+  color: var(--green-text);
+}
+
+.perfect-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.result-card--learn .perfect-result__actions .btn {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfect-session .question-card,
+  .alert--success,
+  .alert--info {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .skip-card {
+    padding: 14px 12px;
+  }
+
+  .skip-card__button {
+    width: 100%;
+  }
+
+  .perfect-launch {
+    padding: 14px 12px;
+  }
+
+  .perfect-launch__actions,
+  .perfect-launch__actions .btn {
+    width: 100%;
+  }
+
+  .perfect-result__actions {
+    flex-direction: column;
+  }
+
+  .perfect-result__actions .btn {
+    width: 100%;
+  }
+
+  .block-status {
+    white-space: normal;
+    text-align: right;
+  }
+}
+
 /* ---------- Общие правила для касаний и переносов ---------- */
 
 .app {
@@ -1331,8 +1562,10 @@ button {
   box-shadow: var(--accent-shadow);
 }
 
-/* Пустое место в конце страницы высотой с закреплённую панель */
+/* Пустое место в конце страницы высотой с закреплённую панель.
+   order ставит его последним, под всем содержимым страницы (в Perfect 30 — под карточкой пропуска) */
 .next-bar-spacer {
+  order: 99;
   flex: none;
   height: calc(var(--next-bar-h) + env(safe-area-inset-bottom));
 }

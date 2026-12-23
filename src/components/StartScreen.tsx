@@ -5,6 +5,7 @@ import type { Settings } from '../lib/settings';
 import InfoBlock from './InfoBlock';
 import SettingsPanel from './SettingsPanel';
 import TestsMenu from './TestsMenu';
+import PerfectLaunch from './PerfectLaunch';
 
 /** Состояние восстановления сохранённых тестов из браузера */
 export type StorageState = { status: 'loading' } | { status: 'ready' } | { status: 'error'; message: string };
@@ -20,6 +21,8 @@ interface Props {
   onSettingsChange: (settings: Settings) => void;
   onStartTest: () => void;
   onStartLearn: () => void;
+  onStartPerfect: () => void;
+  onRestartPerfect: (test: LoadedTest) => void;
 }
 
 function questionsLabel(n: number): string {
@@ -36,6 +39,8 @@ export default function StartScreen({
   onSettingsChange,
   onStartTest,
   onStartLearn,
+  onStartPerfect,
+  onRestartPerfect,
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [reports, setReports] = useState<ImportReport[]>([]);
@@ -151,6 +156,7 @@ export default function StartScreen({
                 Режим заучивания
               </button>
             </div>
+            <PerfectLaunch key={selected.id} test={selected} onStart={onStartPerfect} onRestart={onRestartPerfect} />
           </div>
         ) : (
           <p className="settings-card__note">
